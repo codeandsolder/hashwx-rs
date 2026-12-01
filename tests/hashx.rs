@@ -1,4 +1,4 @@
-//! HashX compatibility, vector, and native differential tests.
+//! `HashX` compatibility, vector, and native differential tests.
 
 #![cfg(feature = "hashx")]
 
