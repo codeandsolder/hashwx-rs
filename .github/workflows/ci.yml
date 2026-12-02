@@ -33,7 +33,7 @@ jobs:
         run: node .github/scripts/node-wide-arithmetic-tripwire.mjs
 
   verify:
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       command: >-
         cargo fmt --check &&
@@ -51,7 +51,7 @@ jobs:
 
   msrv:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       validation-tier: release
       rust-toolchain: "1.92.0"
@@ -63,7 +63,7 @@ jobs:
 
   aarch64:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       rust-targets: "aarch64-unknown-linux-musl"
       rustflags: ""
@@ -79,7 +79,7 @@ jobs:
 
   armv7:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       rust-targets: "armv7-unknown-linux-musleabihf"
       rustflags: ""
@@ -95,7 +95,7 @@ jobs:
 
   performance-linux:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       rustflags: ""
       timeout-minutes: 30
@@ -103,7 +103,7 @@ jobs:
 
   apple-arm:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       runner: macos-15
       rustflags: ""
@@ -120,7 +120,7 @@ jobs:
 
   windows-x86-cross:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       rust-targets: "x86_64-pc-windows-gnu"
       rustflags: ""
@@ -130,7 +130,7 @@ jobs:
     name: HashWX CI merge gate
     needs: [wasm-wide-arithmetic-tripwire, verify, msrv, aarch64, armv7, performance-linux, apple-arm, windows-x86-cross]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e0922d7c0772cdc8990c05505fe40fef9f1fc59d # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@a8aced33d59dcddd17d36215c53c8aca5e09c131 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
