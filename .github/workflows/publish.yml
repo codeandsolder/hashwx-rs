@@ -31,7 +31,7 @@ jobs:
 
       - name: Resolve the release tag's native compiler
         id: compiler
-        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@8d928612c6aee9678fb1a0334c66f519fc3dec50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/resolve-rust-toolchain@b3ba5184440e4f3fb8f1e3789752e61429061297 # main
       - name: Install release toolchain
         run: rustup show active-toolchain
 
@@ -58,7 +58,7 @@ jobs:
           }
 
       - name: Setup mandatory sccache
-        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@8d928612c6aee9678fb1a0334c66f519fc3dec50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/setup-sccache@b3ba5184440e4f3fb8f1e3789752e61429061297 # main
         with:
           rust-toolchain: ${{ steps.compiler.outputs.channel }}
 
@@ -75,4 +75,4 @@ jobs:
         run: cargo publish --locked
       - name: Finalize mandatory sccache
         if: always()
-        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@8d928612c6aee9678fb1a0334c66f519fc3dec50 # main
+        uses: codeandsolder/ci-workflows/.github/actions/finalize-sccache@b3ba5184440e4f3fb8f1e3789752e61429061297 # main
