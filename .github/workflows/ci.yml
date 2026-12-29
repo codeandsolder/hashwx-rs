@@ -105,7 +105,7 @@ jobs:
     if: ${{ startsWith(github.ref, 'refs/tags/') }}
     uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@536673a07e9049b6c541d19cd1687be5f5555cb3 # main
     with:
-      runner: macos-15
+      runner: macos-26 # renovate: github-runner
       rustflags: ""
       timeout-minutes: 45
       command: |
